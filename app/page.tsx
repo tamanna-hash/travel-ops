@@ -59,42 +59,36 @@ export default function OwnerDashboard() {
         <StatCard
           title="Total Clients"
           value={totalClients.toLocaleString()}
-          change={{ value: "+12.5%", trend: "up" }}
           icon={Users}
           iconBg="bg-blue-50"
         />
         <StatCard
           title="Active Applications"
           value={activeApplications}
-          change={{ value: "+8.2%", trend: "up" }}
           icon={FileText}
           iconBg="bg-purple-50"
         />
         <StatCard
           title="Pending Documents"
           value={pendingDocs}
-          change={{ value: "-5.1%", trend: "down" }}
           icon={Clock}
           iconBg="bg-yellow-50"
         />
         <StatCard
           title="Approved (30d)"
           value={approvedThisMonth}
-          change={{ value: "+18.3%", trend: "up" }}
           icon={CheckCircle}
           iconBg="bg-green-50"
         />
         <StatCard
           title="Rejected"
           value={rejectedApplications}
-          change={{ value: "-2.4%", trend: "down" }}
           icon={AlertCircle}
           iconBg="bg-red-50"
         />
         <StatCard
           title="Critical Tasks"
           value={criticalTasks}
-          change={{ value: "+3.1%", trend: "neutral" }}
           icon={TrendingUp}
           iconBg="bg-orange-50"
         />
