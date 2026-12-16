@@ -1,0 +1,102 @@
+/**
+ * Zustand store for mutable demo state
+ * Uses persist middleware to survive page reloads
+ * Hydrates after mount to avoid SSR mismatches
+ */
+
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { Status, TaskStatus, Notification, Grant } from "@/types";
+
+interface DemoState {
+  // Mutable state
+  applicationStatuses: Record<string, Status>;
+  documentVerifications: Record<string, boolean>;
+  taskStatuses: Record<string, TaskStatus>;
+  grants: Grant[];
+  notifications: Notification[];
+
+  // Hydration flag
+  hydrated: boolean;
+
+  // Actions
+  setHydrated: (hydrated: boolean) => void;
+  updateApplicationStatus: (appId: string, status: Status) => void;
+  toggleDocumentVerification: (docId: string) => void;
+  updateTaskStatus: (taskId: string, status: TaskStatus) => void;
+  addGrant: (grant: Grant) => void;
+  addNotification: (notification: Notification) => void;
+  markNotificationRead: (notificationId: string) => void;
+  resetDemo: () => void;
+}
+
+const initialState = {
+  applicationStatuses: {},
+  documentVerifications: {},
+  taskStatuses: {},
+  grants: [],
+  notifications: [],
+  hydrated: false,
+};
+
+export const useDemoStore = create<DemoState>()(
+  persist(
+    (set) => ({
+      ...initialState,
+
+      setHydrated: (hydrated) => set({ hydrated }),
+
+      updateApplicationStatus: (appId, status) =>
+        set((state) => ({
+          applicationStatuses: { ...state.applicationStatuses, [appId]: status },
+        })),
+
+      toggleDocumentVerification: (docId) =>
+        set((state) => ({
+          documentVerifications: {
+            ...state.documentVerifications,
+            [docId]: !state.documentVerifications[docId],
+          },
+        })),
+
+      updateTaskStatus: (taskId, status) =>
+        set((state) => ({
+          taskStatuses: { ...state.taskStatuses, [taskId]: status },
+        })),
+
+      addGrant: (grant) =>
+        set((state) => ({
+          grants: [...state.grants, grant],
+        })),
+
+      addNotification: (notification) =>
+        set((state) => ({
+          notifications: [notification, ...state.notifications],
+        })),
+
+      markNotificationRead: (notificationId) =>
+        set((state) => ({
+          notifications: state.notifications.map((n) =>
+            n.id === notificationId ? { ...n, read: true } : n
+          ),
+        })),
+
+      resetDemo: () => set(initialState),
+    }),
+    {
+      name: "travelops-demo-storage",
+    }
+  )
+);
+
+// Hook to trigger hydration after mount
+export function useHydration() {
+  const hydrated = useDemoStore((state) => state.hydrated);
+  const setHydrated = useDemoStore((state) => state.setHydrated);
+
+  if (typeof window !== "undefined" && !hydrated) {
+    setHydrated(true);
+  }
+
+  return hydrated;
+}

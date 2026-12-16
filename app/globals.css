@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Brand / Structural */
+  --color-navy: #1b2559;
+  --color-navy-active: #2d3a7c;
+  --color-surface: #ffffff;
+  --color-bg: #f4f5f7;
+  --color-border: #e5e7eb;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-inverse: #ffffff;
+  --color-link: #2563eb;
+
+  /* Status colors */
+  --color-status-inquiry: #6b7280;
+  --color-status-docs-pending: #d97706;
+  --color-status-verification: #2563eb;
+  --color-status-officer-review: #7c3aed;
+  --color-status-submitted: #0891b2;
+  --color-status-processing: #2563eb;
+  --color-status-approved: #16a34a;
+  --color-status-rejected: #dc2626;
+  --color-status-cancelled: #6b7280;
+
+  /* Priority colors */
+  --color-priority-high: #dc2626;
+  --color-priority-normal: #2563eb;
+  --color-priority-low: #6b7280;
+  --color-priority-urgent: #dc2626;
+  --color-priority-blocked: #f59e0b;
+  --color-priority-done: #16a34a;
+
+  /* Action button colors */
+  --color-action-primary: #1d4ed8;
+  --color-action-danger: #dc2626;
+  --color-action-success: #16a34a;
+  --color-action-warning: #d97706;
+  --color-action-secondary: #374151;
+
+  /* Callout backgrounds */
+  --color-callout-warning: #fef3c7;
+  --color-callout-info: #eff6ff;
+  --color-callout-success: #f0fdf4;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+#__next {
+  min-height: 100vh;
+}
