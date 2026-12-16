@@ -21,7 +21,7 @@ export function AgencySwitcher() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-2 px-3 py-2 bg-[var(--color-navy-active)] rounded text-sm hover:bg-opacity-80 transition-colors"
+        className="w-full flex items-center gap-2 px-3 py-2 bg-[#2d3a7c] rounded text-sm hover:bg-opacity-80 transition-colors"
       >
         <Building2 className="w-4 h-4" />
         <span className="flex-1 text-left truncate">{currentAgency?.name}</span>

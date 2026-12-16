@@ -95,12 +95,12 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
 
   return (
     <aside
-      className={`fixed left-0 top-0 h-screen bg-[var(--color-navy)] text-[var(--color-text-inverse)] transition-all duration-300 ${
+      className={`fixed left-0 top-0 h-screen bg-[#1b2559] text-white transition-all duration-300 ${
         collapsed ? "w-20" : "w-64"
       } flex flex-col z-40`}
     >
       {/* Header */}
-      <div className="p-4 border-b border-[var(--color-navy-active)]">
+      <div className="p-4 border-b border-[#2d3a7c]">
         <div className="flex items-center justify-between">
           {!collapsed && (
             <div className="flex items-center gap-2">
@@ -132,7 +132,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
       {onToggleCollapse && (
         <button
           onClick={onToggleCollapse}
-          className="absolute -right-3 top-20 bg-[var(--color-navy)] border border-[var(--color-navy-active)] rounded-full p-1 hover:bg-[var(--color-navy-active)] transition-colors"
+          className="absolute -right-3 top-20 bg-[#1b2559] border border-[#2d3a7c] rounded-full p-1 hover:bg-[#2d3a7c] transition-colors"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? (
@@ -163,8 +163,8 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
                       href={item.href}
                       className={`flex items-center gap-3 px-4 py-2 transition-colors ${
                         isActive
-                          ? "bg-[var(--color-navy-active)] text-white"
-                          : "text-gray-300 hover:bg-[var(--color-navy-active)] hover:text-white"
+                          ? "bg-[#2d3a7c] text-white"
+                          : "text-gray-300 hover:bg-[#2d3a7c] hover:text-white"
                       } ${collapsed ? "justify-center" : ""}`}
                       title={collapsed ? item.label : undefined}
                     >
@@ -181,7 +181,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
 
       {/* User Card at Bottom */}
       {!collapsed && (
-        <div className="border-t border-[var(--color-navy-active)] p-4">
+        <div className="border-t border-[#2d3a7c] p-4">
           <UserCard role={role} />
         </div>
       )}

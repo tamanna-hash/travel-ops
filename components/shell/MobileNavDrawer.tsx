@@ -119,21 +119,21 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
       />
 
       {/* Drawer */}
-      <aside className="fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[var(--color-navy)] text-[var(--color-text-inverse)] z-50 flex flex-col md:hidden overflow-y-auto">
+      <aside className="fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[#1b2559] text-white z-50 flex flex-col md:hidden overflow-y-auto">
         {/* Header */}
-        <div className="p-4 border-b border-[var(--color-navy-active)] flex items-center justify-between">
+        <div className="p-4 border-b border-[#2d3a7c] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center font-bold text-sm">
               TO
             </div>
             <span className="font-semibold">TravelOps</span>
-            <span className="text-xs bg-[var(--color-navy-active)] px-2 py-0.5 rounded">
+            <span className="text-xs bg-[#2d3a7c] px-2 py-0.5 rounded">
               {role === "owner" ? "ENT" : "CPO"}
             </span>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-[var(--color-navy-active)] rounded transition-colors"
+            className="p-2 hover:bg-[#2d3a7c] rounded transition-colors"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
@@ -141,7 +141,7 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
         </div>
 
         {/* Agency Switcher */}
-        <div className="p-4 border-b border-[var(--color-navy-active)]">
+        <div className="p-4 border-b border-[#2d3a7c]">
           <AgencySwitcher />
         </div>
 
@@ -163,8 +163,8 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
                         href={item.href}
                         className={`flex items-center gap-3 px-4 py-2 transition-colors ${
                           isActive
-                            ? "bg-[var(--color-navy-active)] text-white"
-                            : "text-gray-300 hover:bg-[var(--color-navy-active)] hover:text-white"
+                            ? "bg-[#2d3a7c] text-white"
+                            : "text-gray-300 hover:bg-[#2d3a7c] hover:text-white"
                         }`}
                       >
                         <Icon className="w-5 h-5" />
@@ -179,7 +179,7 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
         </nav>
 
         {/* User Card */}
-        <div className="border-t border-[var(--color-navy-active)] p-4">
+        <div className="border-t border-[#2d3a7c] p-4">
           <UserCard role={role} />
         </div>
       </aside>

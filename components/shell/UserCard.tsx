@@ -34,7 +34,7 @@ export function UserCard({ role }: UserCardProps) {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-3 hover:bg-[var(--color-navy-active)] p-2 rounded transition-colors"
+        className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] p-2 rounded transition-colors"
       >
         <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-semibold">
           {userName.split(" ").map((n) => n[0]).join("")}
