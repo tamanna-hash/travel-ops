@@ -1,21 +1,10 @@
 /**
- * Cookie utilities for active role management
- * Server and client compatible
+ * Cookie utilities for active role management (client-side only for Phase 1)
  */
 
-import { cookies } from "next/headers";
 import type { Role } from "@/types";
 
 const ROLE_COOKIE_NAME = "travelops-active-role";
-
-/**
- * Get active role from cookies (server-side)
- */
-export async function getActiveRole(): Promise<Role> {
-  const cookieStore = await cookies();
-  const roleCookie = cookieStore.get(ROLE_COOKIE_NAME);
-  return (roleCookie?.value as Role) || "owner";
-}
 
 /**
  * Set active role cookie (client-side)

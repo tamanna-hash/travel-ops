@@ -1,0 +1,188 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
+import { AgencySwitcher } from "./AgencySwitcher";
+import { UserCard } from "./UserCard";
+import type { Role } from "@/types";
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  FolderOpen,
+  CheckSquare,
+  Briefcase,
+  BarChart3,
+  Settings,
+  Users2,
+} from "lucide-react";
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+const ownerNavGroups: NavGroup[] = [
+  {
+    label: "Overview",
+    items: [{ label: "Dashboard", href: "/", icon: LayoutDashboard }],
+  },
+  {
+    label: "Customer Management",
+    items: [
+      { label: "Clients", href: "/clients", icon: Users },
+      { label: "Leads", href: "/not-implemented", icon: Users },
+    ],
+  },
+  {
+    label: "Work Management",
+    items: [
+      { label: "Visa Applications", href: "/applications", icon: FileText },
+      { label: "Tasks", href: "/tasks", icon: CheckSquare },
+      { label: "Projects", href: "/not-implemented", icon: Briefcase },
+    ],
+  },
+  {
+    label: "Document Management",
+    items: [{ label: "Document Center", href: "/documents", icon: FolderOpen }],
+  },
+  {
+    label: "Insights & Admin",
+    items: [
+      { label: "Reports", href: "/not-implemented", icon: BarChart3 },
+      { label: "Automation", href: "/not-implemented", icon: Settings },
+      { label: "Audit Logs", href: "/not-implemented", icon: FileText },
+    ],
+  },
+  {
+    label: "Team",
+    items: [
+      { label: "Team & Officers", href: "/not-implemented", icon: Users2 },
+      { label: "Roles & Permissions", href: "/not-implemented", icon: Settings },
+    ],
+  },
+];
+
+const officerNavGroups: NavGroup[] = [
+  {
+    label: "Officer Workspace",
+    items: [
+      { label: "Dashboard", href: "/officer", icon: LayoutDashboard },
+      { label: "Authorized Cases", href: "/officer/cases", icon: FileText },
+    ],
+  },
+];
+
+interface MobileNavDrawerProps {
+  role: Role;
+  open: boolean;
+  onClose: () => void;
+}
+
+export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
+  const pathname = usePathname();
+  const navGroups = role === "owner" ? ownerNavGroups : officerNavGroups;
+
+  // Close on route change
+  useEffect(() => {
+    onClose();
+  }, [pathname, onClose]);
+
+  // Prevent body scroll when open
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+        onClick={onClose}
+      />
+
+      {/* Drawer */}
+      <aside className="fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[var(--color-navy)] text-[var(--color-text-inverse)] z-50 flex flex-col md:hidden overflow-y-auto">
+        {/* Header */}
+        <div className="p-4 border-b border-[var(--color-navy-active)] flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center font-bold text-sm">
+              TO
+            </div>
+            <span className="font-semibold">TravelOps</span>
+            <span className="text-xs bg-[var(--color-navy-active)] px-2 py-0.5 rounded">
+              {role === "owner" ? "ENT" : "CPO"}
+            </span>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 hover:bg-[var(--color-navy-active)] rounded transition-colors"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Agency Switcher */}
+        <div className="p-4 border-b border-[var(--color-navy-active)]">
+          <AgencySwitcher />
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 py-4">
+          {navGroups.map((group) => (
+            <div key={group.label} className="mb-6">
+              <div className="px-4 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                {group.label}
+              </div>
+              <ul className="space-y-1">
+                {group.items.map((item) => {
+                  const isActive = pathname === item.href;
+                  const Icon = item.icon;
+
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={`flex items-center gap-3 px-4 py-2 transition-colors ${
+                          isActive
+                            ? "bg-[var(--color-navy-active)] text-white"
+                            : "text-gray-300 hover:bg-[var(--color-navy-active)] hover:text-white"
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" />
+                        <span className="text-sm">{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        {/* User Card */}
+        <div className="border-t border-[var(--color-navy-active)] p-4">
+          <UserCard role={role} />
+        </div>
+      </aside>
+    </>
+  );
+}

@@ -1,8 +1,8 @@
-export default function Home() {
+export default function OwnerDashboard() {
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>TravelOps</h1>
-      <p>Phase 0: Foundation scaffold complete.</p>
+    <div className="p-8">
+      <h1 className="text-2xl font-bold mb-2">Owner Dashboard</h1>
+      <p className="text-gray-600">Phase 1: Shell complete. Dashboard widgets in Phase 2.</p>
     </div>
   );
 }
