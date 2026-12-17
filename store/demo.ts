@@ -6,7 +6,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Status, TaskStatus, Notification, Grant, Client } from "@/types";
+import type { Status, TaskStatus, Priority, Notification, Grant, Client } from "@/types";
 
 interface CorrectionRequest {
   applicationId: string;
@@ -23,7 +23,9 @@ interface DemoState {
   documentVerifications: Record<string, boolean>;
   documentPermissions: Record<string, string[]>; // docId -> array of permission keys
   deletedDocuments: Set<string>; // docIds of deleted documents
-  taskStatuses: Record<string, TaskStatus>;
+  taskStatuses: Record<string, TaskStatus>; // taskId -> status
+  taskPriorities: Record<string, Priority>; // taskId -> priority
+  subtaskCompletions: Record<string, boolean>; // subtaskId -> completed
   grants: Grant[];
   notifications: Notification[];
   // Client overrides: new clients added in-session, status overrides
@@ -42,6 +44,8 @@ interface DemoState {
   updateDocumentPermissions: (docId: string, permissions: string[]) => void;
   deleteDocument: (docId: string) => void;
   updateTaskStatus: (taskId: string, status: TaskStatus) => void;
+  updateTaskPriority: (taskId: string, priority: Priority) => void;
+  toggleSubtask: (subtaskId: string) => void;
   addGrant: (grant: Grant) => void;
   addNotification: (notification: Notification) => void;
   markNotificationRead: (notificationId: string) => void;
@@ -58,6 +62,8 @@ const initialState = {
   documentPermissions: {},
   deletedDocuments: new Set<string>(),
   taskStatuses: {},
+  taskPriorities: {},
+  subtaskCompletions: {},
   grants: [],
   notifications: [],
   addedClients: [],
@@ -121,6 +127,19 @@ export const useDemoStore = create<DemoState>()(
       updateTaskStatus: (taskId, status) =>
         set((state) => ({
           taskStatuses: { ...state.taskStatuses, [taskId]: status },
+        })),
+
+      updateTaskPriority: (taskId, priority) =>
+        set((state) => ({
+          taskPriorities: { ...state.taskPriorities, [taskId]: priority },
+        })),
+
+      toggleSubtask: (subtaskId) =>
+        set((state) => ({
+          subtaskCompletions: {
+            ...state.subtaskCompletions,
+            [subtaskId]: !state.subtaskCompletions[subtaskId],
+          },
         })),
 
       addGrant: (grant) =>

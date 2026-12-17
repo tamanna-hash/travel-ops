@@ -493,3 +493,9 @@ export function getAllDocuments(): Document[] {
   const { documents } = seedData();
   return documents;
 }
+
+// Convenience function to get all tasks
+export function getAllTasks(): Task[] {
+  const { tasks } = seedData();
+  return tasks;
+}
