@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Users,
   FileText,
@@ -7,8 +5,6 @@ import {
   CheckCircle,
   AlertCircle,
   TrendingUp,
-  UserPlus,
-  FilePlus,
 } from "lucide-react";
 import { StatCard } from "@/components/shared/StatCard";
 import { MonthlyTrendChart } from "@/components/dashboard/MonthlyTrendChart";
@@ -17,6 +13,7 @@ import { PipelineStages } from "@/components/dashboard/PipelineStages";
 import { UpcomingDeadlines } from "@/components/dashboard/UpcomingDeadlines";
 import { TeamWorkload } from "@/components/dashboard/TeamWorkload";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
+import { DashboardActions } from "@/components/dashboard/DashboardActions";
 import {
   getTotalClients,
   getActiveApplications,
@@ -32,55 +29,40 @@ import {
   getRecentActivities,
 } from "@/lib/dashboard-data";
 
+// Server Component — data is fetched once on the server, no hydration mismatch
 export default function OwnerDashboard() {
-  // Fetch all data
-  const totalClients = getTotalClients();
+  const totalClients       = getTotalClients();
   const activeApplications = getActiveApplications();
-  const successRate = getSuccessRate();
-  const rejectedApplications = getRejectedApplications();
-  const approvedThisMonth = getApprovedThisMonth();
-  const overdueTasks = getOverdueTasks();
+  const successRate        = getSuccessRate();
+  const rejectedApps       = getRejectedApplications();
+  const approvedThisMonth  = getApprovedThisMonth();
+  const overdueTasks       = getOverdueTasks();
 
-  const monthlyTrend = getMonthlyTrend();
-  const countryDistribution = getCountryDistribution();
-  const pipelineStages = getPipelineByStage();
-  const upcomingDeadlines = getUpcomingDeadlines();
-  const teamWorkload = getTeamWorkload();
-  const recentActivities = getRecentActivities();
+  const monthlyTrend       = getMonthlyTrend();
+  const countryDist        = getCountryDistribution();
+  const pipelineStages     = getPipelineByStage();
+  const upcomingDeadlines  = getUpcomingDeadlines();
+  const teamWorkload       = getTeamWorkload();
+  const recentActivities   = getRecentActivities();
 
   return (
     <div className="max-w-[1280px] mx-auto space-y-5 md:space-y-6">
+
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 md:gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-[#111827] leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-xl md:text-2xl font-bold text-[#111827] leading-tight">
             Meridian Global Mobility — Operations Overview
           </h1>
           <p className="text-xs md:text-sm text-[#6B7280] mt-1">
             Real-time visibility across visa processing, client relationships, and team performance
           </p>
         </div>
-        
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <button
-            onClick={() => window.location.href = '/clients'}
-            className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] text-[#374151] rounded-lg hover:bg-[#F9FAFB] transition-colors text-sm font-medium"
-          >
-            <UserPlus className="w-4 h-4" />
-            <span className="hidden sm:inline">Add Client</span>
-          </button>
-          <button
-            onClick={() => window.location.href = '/applications'}
-            className="flex items-center gap-1.5 px-3 py-2 bg-[#2563EB] text-white rounded-lg hover:bg-[#1D4ED8] transition-colors text-sm font-medium"
-          >
-            <FilePlus className="w-4 h-4" />
-            <span className="hidden sm:inline">New Visa Application</span>
-          </button>
-        </div>
+        {/* Client Component — only the two nav buttons need interactivity */}
+        <DashboardActions />
       </div>
 
-      {/* KPI Cards - 3x2 Grid */}
+      {/* KPI Cards — 3×2 grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         <StatCard
           title="Total Clients"
@@ -105,7 +87,7 @@ export default function OwnerDashboard() {
         />
         <StatCard
           title="Rejected Applications"
-          value={rejectedApplications.toString()}
+          value={rejectedApps.toString()}
           icon={AlertCircle}
           iconBg="bg-red-50"
           iconColor="text-red-600"
@@ -126,27 +108,16 @@ export default function OwnerDashboard() {
         />
       </div>
 
-      {/* Charts & Visualizations - 2 Column Grid */}
+      {/* Charts — 2-column grid on desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-        {/* Monthly Trend */}
         <MonthlyTrendChart data={monthlyTrend} />
-
-        {/* Country Distribution */}
-        <CountryDistribution data={countryDistribution} />
-
-        {/* Pipeline Stages */}
+        <CountryDistribution data={countryDist} />
         <PipelineStages data={pipelineStages} />
-
-        {/* Upcoming Deadlines */}
         <UpcomingDeadlines deadlines={upcomingDeadlines} />
-
-        {/* Team Workload */}
         <TeamWorkload members={teamWorkload} />
-
-        {/* Recent Activity */}
         <RecentActivity activities={recentActivities} />
       </div>
+
     </div>
   );
 }
-
