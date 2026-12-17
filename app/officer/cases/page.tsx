@@ -9,7 +9,7 @@ import { getOfficerCaseQueue, getOfficerAuthorizedCountries } from "@/lib/office
 import { useDemoStore, useHydration } from "@/store/demo";
 import { Search, Filter } from "lucide-react";
 import Link from "next/link";
-import { OFFICER_ALISTAIR_ID } from "@/lib/constants";
+import { OFFICER_ALISTAIR_ID, TODAY } from "@/lib/constants";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 
 export default function AuthorizedCasesPage() {
@@ -52,11 +52,7 @@ function AuthorizedCasesContent() {
     if (searchParams?.get("status")) {
       setStatusFilter(searchParams.get("status")!);
     }
-    if (searchParams?.get("filter") === "corrections") {
-      // This would need additional logic to show only apps with corrections
-      // For now, just clear other filters
-      setStatusFilter("all");
-    }
+    // ?filter=corrections: show all statuses (no backend filter available in demo)
   }, [searchParams]);
 
   if (!mounted || !hydrated) {
@@ -225,8 +221,7 @@ function AuthorizedCasesContent() {
             };
 
             const dueDate = new Date(app.dueDate);
-            const today = new Date("2026-12-07");
-            const daysUntilDue = Math.ceil((dueDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+            const daysUntilDue = Math.ceil((dueDate.getTime() - TODAY.getTime()) / (1000 * 60 * 60 * 24));
 
             return (
               <Link

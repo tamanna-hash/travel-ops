@@ -33,7 +33,7 @@ export default function DocumentsPage() {
 
     return allDocuments
       .filter(doc => doc.applicationId === selectedApplicationId)
-      .filter(doc => !deletedDocuments.has(doc.id));
+      .filter(doc => !deletedDocuments.includes(doc.id));
   }, [allDocuments, selectedApplicationId, deletedDocuments]);
 
   const handleSelectPath = (path: string, type: 'agency' | 'country' | 'client' | 'application', id?: string) => {

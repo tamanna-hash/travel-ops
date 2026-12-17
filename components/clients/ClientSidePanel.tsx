@@ -5,6 +5,7 @@ import { X, ExternalLink, FileText, Upload, Phone, Mail, Calendar } from "lucide
 import { ClientStatusBadge, StatusBadge } from "@/components/shared/StatusBadge";
 import { seedData } from "@/data/seed";
 import { format } from "date-fns";
+import { toast } from "sonner";
 import type { Client } from "@/types";
 
 // Get applications once at module level (server-safe, deterministic)
@@ -81,7 +82,11 @@ export function ClientSidePanel({ client, onClose }: ClientSidePanelProps) {
             New Visa App
           </Link>
           <button
-            onClick={() => alert("Upload Document — demo")}
+            onClick={() =>
+              toast.info("Upload Document — demo mode", {
+                description: "Document upload requires backend integration",
+              })
+            }
             className="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />

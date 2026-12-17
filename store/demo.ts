@@ -2,10 +2,14 @@
  * Zustand store for mutable demo state
  * Uses persist middleware to survive page reloads
  * Hydrates after mount to avoid SSR mismatches
+ *
+ * Note: deletedDocuments stored as string[] (not Set) because JSON.stringify
+ * cannot serialize a Set — it becomes {} and .has() would crash on reload.
  */
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useEffect } from "react";
 import type { Status, TaskStatus, Priority, Notification, Grant, Client } from "@/types";
 
 interface CorrectionRequest {
@@ -18,7 +22,7 @@ interface CorrectionRequest {
 interface ApplicationReview {
   applicationId: string;
   action: "approved" | "rejected" | "correction-requested";
-  reason?: string; // Required for reject and correction-requested
+  reason?: string;
   reviewedBy: string;
   reviewedAt: string;
 }
@@ -26,23 +30,25 @@ interface ApplicationReview {
 interface DemoState {
   // Mutable state
   applicationStatuses: Record<string, Status>;
-  applicationOfficers: Record<string, string>; // appId -> officerName
-  correctionRequests: Record<string, CorrectionRequest>; // appId -> latest request
-  applicationReviews: Record<string, ApplicationReview>; // appId -> latest review
+  applicationOfficers: Record<string, string>;
+  correctionRequests: Record<string, CorrectionRequest>;
+  applicationReviews: Record<string, ApplicationReview>;
   documentVerifications: Record<string, boolean>;
-  documentPermissions: Record<string, string[]>; // docId -> array of permission keys
-  deletedDocuments: Set<string>; // docIds of deleted documents
-  taskStatuses: Record<string, TaskStatus>; // taskId -> status
-  taskPriorities: Record<string, Priority>; // taskId -> priority
-  subtaskCompletions: Record<string, boolean>; // subtaskId -> completed
+  documentPermissions: Record<string, string[]>;
+  deletedDocuments: string[]; // array, not Set — Set is not JSON-serializable
+  taskStatuses: Record<string, TaskStatus>;
+  taskPriorities: Record<string, Priority>;
+  subtaskCompletions: Record<string, boolean>;
   grants: Grant[];
   notifications: Notification[];
-  // Client overrides: new clients added in-session, status overrides
   addedClients: Client[];
   clientStatusOverrides: Record<string, "active" | "inactive">;
 
   // Hydration flag
   hydrated: boolean;
+
+  // Derived helper (not persisted)
+  isDocumentDeleted: (docId: string) => boolean;
 
   // Actions
   setHydrated: (hydrated: boolean) => void;
@@ -67,27 +73,29 @@ interface DemoState {
 }
 
 const initialState = {
-  applicationStatuses: {},
-  applicationOfficers: {},
-  correctionRequests: {},
-  applicationReviews: {},
-  documentVerifications: {},
-  documentPermissions: {},
-  deletedDocuments: new Set<string>(),
-  taskStatuses: {},
-  taskPriorities: {},
-  subtaskCompletions: {},
-  grants: [],
-  notifications: [],
-  addedClients: [],
-  clientStatusOverrides: {},
+  applicationStatuses: {} as Record<string, Status>,
+  applicationOfficers: {} as Record<string, string>,
+  correctionRequests: {} as Record<string, CorrectionRequest>,
+  applicationReviews: {} as Record<string, ApplicationReview>,
+  documentVerifications: {} as Record<string, boolean>,
+  documentPermissions: {} as Record<string, string[]>,
+  deletedDocuments: [] as string[],
+  taskStatuses: {} as Record<string, TaskStatus>,
+  taskPriorities: {} as Record<string, Priority>,
+  subtaskCompletions: {} as Record<string, boolean>,
+  grants: [] as Grant[],
+  notifications: [] as Notification[],
+  addedClients: [] as Client[],
+  clientStatusOverrides: {} as Record<string, "active" | "inactive">,
   hydrated: false,
 };
 
 export const useDemoStore = create<DemoState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...initialState,
+
+      isDocumentDeleted: (docId: string) => get().deletedDocuments.includes(docId),
 
       setHydrated: (hydrated) => set({ hydrated }),
 
@@ -184,11 +192,11 @@ export const useDemoStore = create<DemoState>()(
         })),
 
       deleteDocument: (docId) =>
-        set((state) => {
-          const newDeleted = new Set(state.deletedDocuments);
-          newDeleted.add(docId);
-          return { deletedDocuments: newDeleted };
-        }),
+        set((state) => ({
+          deletedDocuments: state.deletedDocuments.includes(docId)
+            ? state.deletedDocuments
+            : [...state.deletedDocuments, docId],
+        })),
 
       updateTaskStatus: (taskId, status) =>
         set((state) => ({
@@ -238,7 +246,7 @@ export const useDemoStore = create<DemoState>()(
           },
         })),
 
-      resetDemo: () => set(initialState),
+      resetDemo: () => set({ ...initialState, hydrated: true }),
     }),
     {
       name: "travelops-demo-storage",
@@ -246,14 +254,17 @@ export const useDemoStore = create<DemoState>()(
   )
 );
 
-// Hook to trigger hydration after mount
+/**
+ * Hook to trigger hydration after mount.
+ * Uses useEffect to avoid "set during render" React warnings.
+ */
 export function useHydration() {
   const hydrated = useDemoStore((state) => state.hydrated);
   const setHydrated = useDemoStore((state) => state.setHydrated);
 
-  if (typeof window !== "undefined" && !hydrated) {
-    setHydrated(true);
-  }
+  useEffect(() => {
+    if (!hydrated) setHydrated(true);
+  }, [hydrated, setHydrated]);
 
   return hydrated;
 }

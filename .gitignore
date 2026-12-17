@@ -48,3 +48,7 @@ pnpm-debug.log*
 
 # Misc
 *.pem
+
+# Assessment instructions — do not commit
+docs/assessment.pdf
+TravelOps_Intern_Assesment.pdf

@@ -108,7 +108,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
                 TO
               </div>
               <span className="font-semibold">TravelOps</span>
-              <span className="text-xs bg-[var(--color-navy-active)] px-2 py-0.5 rounded">
+              <span className="text-xs bg-[#2d3a7c] px-2 py-0.5 rounded">
                 {role === "owner" ? "ENT" : "CPO"}
               </span>
             </div>

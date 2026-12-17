@@ -193,10 +193,10 @@ export default function OfficerDashboard() {
                 {metrics.correctionRequestsCount} documents need attention
               </div>
               <Link
-                href="/officer/cases?filter=corrections"
+                href="/officer/cases"
                 className="text-sm text-blue-600 hover:text-blue-700 font-medium"
               >
-                Review now →
+                View cases →
               </Link>
             </div>
 

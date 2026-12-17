@@ -61,36 +61,42 @@ export default function OwnerDashboard() {
           value={totalClients.toLocaleString()}
           icon={Users}
           iconBg="bg-blue-50"
+          iconColor="text-blue-600"
         />
         <StatCard
           title="Active Applications"
           value={activeApplications}
           icon={FileText}
           iconBg="bg-purple-50"
+          iconColor="text-purple-600"
         />
         <StatCard
           title="Pending Documents"
           value={pendingDocs}
           icon={Clock}
           iconBg="bg-yellow-50"
+          iconColor="text-yellow-600"
         />
         <StatCard
           title="Approved (30d)"
           value={approvedThisMonth}
           icon={CheckCircle}
           iconBg="bg-green-50"
+          iconColor="text-green-600"
         />
         <StatCard
           title="Rejected"
           value={rejectedApplications}
           icon={AlertCircle}
           iconBg="bg-red-50"
+          iconColor="text-red-600"
         />
         <StatCard
           title="Critical Tasks"
           value={criticalTasks}
           icon={TrendingUp}
           iconBg="bg-orange-50"
+          iconColor="text-orange-600"
         />
       </div>
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { FileText } from "lucide-react";
+import { toast } from "sonner";
 import { ApplicationFiltersBar } from "@/components/applications/ApplicationFiltersBar";
 import { ApplicationsTable } from "@/components/applications/ApplicationsTable";
 import { Pagination } from "@/components/clients/Pagination";
@@ -95,7 +96,11 @@ export default function ApplicationsPage() {
         </div>
 
         <button
-          onClick={() => alert("Create Application — demo")}
+          onClick={() =>
+            toast.info("Create Application — demo mode", {
+              description: "Use this button to open the new application form in production",
+            })
+          }
           className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium self-start"
         >
           <FileText className="w-4 h-4" />

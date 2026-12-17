@@ -9,9 +9,17 @@ interface StatCardProps {
   };
   icon: LucideIcon;
   iconBg?: string;
+  iconColor?: string;
 }
 
-export function StatCard({ title, value, change, icon: Icon, iconBg = "bg-blue-50" }: StatCardProps) {
+export function StatCard({
+  title,
+  value,
+  change,
+  icon: Icon,
+  iconBg = "bg-blue-50",
+  iconColor = "text-blue-600",
+}: StatCardProps) {
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-6">
       <div className="flex items-start justify-between">
@@ -36,7 +44,7 @@ export function StatCard({ title, value, change, icon: Icon, iconBg = "bg-blue-5
           )}
         </div>
         <div className={`${iconBg} rounded-lg p-3`}>
-          <Icon className="h-6 w-6 text-blue-600" />
+          <Icon className={`h-6 w-6 ${iconColor}`} />
         </div>
       </div>
     </div>

@@ -20,6 +20,7 @@ export default function OfficerApplicationDetailPage() {
   const hydrated = useHydration();
   const [mounted, setMounted] = useState(false);
   const [officerId, setOfficerId] = useState<string>(OFFICER_ALISTAIR_ID);
+  const [pendingNav, setPendingNav] = useState(false);
 
   // Get store state and actions
   const applicationStatuses = useDemoStore((state) => state.applicationStatuses);
@@ -34,6 +35,13 @@ export default function OfficerApplicationDetailPage() {
       setOfficerId(getActiveOfficerClient());
     }
   }, []);
+
+  // Navigate away after a review action, cancel if component unmounts first
+  useEffect(() => {
+    if (!pendingNav) return;
+    const id = setTimeout(() => router.push("/officer/cases"), 1500);
+    return () => clearTimeout(id);
+  }, [pendingNav, router]);
 
   if (!mounted || !hydrated) {
     return (
@@ -107,11 +115,7 @@ export default function OfficerApplicationDetailPage() {
     toast.success("Application Approved", {
       description: `${application.appCode} has been approved successfully`,
     });
-    
-    // Navigate back after a brief delay
-    setTimeout(() => {
-      router.push("/officer/cases");
-    }, 1500);
+    setPendingNav(true);
   };
 
   const handleReject = (reason: string) => {
@@ -119,11 +123,7 @@ export default function OfficerApplicationDetailPage() {
     toast.error("Application Rejected", {
       description: `${application.appCode} has been rejected`,
     });
-    
-    // Navigate back after a brief delay
-    setTimeout(() => {
-      router.push("/officer/cases");
-    }, 1500);
+    setPendingNav(true);
   };
 
   const handleRequestCorrection = (reason: string) => {
@@ -131,11 +131,7 @@ export default function OfficerApplicationDetailPage() {
     toast.warning("Correction Requested", {
       description: `${application.appCode} returned to Documents Pending status`,
     });
-    
-    // Navigate back after a brief delay
-    setTimeout(() => {
-      router.push("/officer/cases");
-    }, 1500);
+    setPendingNav(true);
   };
 
   return (
