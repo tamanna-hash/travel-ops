@@ -15,15 +15,19 @@ export function AgencySwitcher() {
   const agencyInitial = currentAgency?.name.charAt(0) || "M";
 
   const handleOpen = () => {
-    if (!isOpen && buttonRef.current) {
+    if (isOpen) {
+      setIsOpen(false);
+      return;
+    }
+    if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       setDropdownPos({
         top: rect.bottom + 4,
         left: rect.left,
-        width: rect.width,
+        width: Math.max(rect.width, 200),
       });
     }
-    setIsOpen((v) => !v);
+    setIsOpen(true);
   };
 
   const handleSelect = (agencyId: AgencyId) => {
@@ -64,7 +68,7 @@ export function AgencySwitcher() {
       {isOpen && (
         <>
           {/* Backdrop */}
-          <div className="fixed inset-0 z-[60]" onClick={() => setIsOpen(false)} />
+          <div className="fixed inset-0 z-[65]" onClick={() => setIsOpen(false)} />
 
           {/* Dropdown — fixed to viewport */}
           <div

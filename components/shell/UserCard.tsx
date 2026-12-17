@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User, ChevronDown, LogOut, RefreshCw } from "lucide-react";
 import { setActiveRoleClient } from "@/lib/cookies";
@@ -25,23 +25,27 @@ export function UserCard({ role }: UserCardProps) {
       ? "elena@meridianglobal.io"
       : "a.sterling@ukprocessing.co.uk";
 
-  // Calculate fixed position when opening so the dropdown appears above the button
-  const handleOpen = () => {
-    if (!isOpen && buttonRef.current) {
+  const openDropdown = () => {
+    if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       setDropdownPos({
         bottom: window.innerHeight - rect.top + 8,
         left: rect.left,
-        width: rect.width,
+        width: Math.max(rect.width, 220),
       });
     }
-    setIsOpen((v) => !v);
+    setIsOpen(true);
   };
 
-  // Close on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [router]);
+  const closeDropdown = () => setIsOpen(false);
+
+  const handleButtonClick = () => {
+    if (isOpen) {
+      closeDropdown();
+    } else {
+      openDropdown();
+    }
+  };
 
   const handleRoleSwitch = () => {
     const newRole: Role = role === "owner" ? "officer" : "owner";
@@ -62,7 +66,7 @@ export function UserCard({ role }: UserCardProps) {
     <div className="relative">
       <button
         ref={buttonRef}
-        onClick={handleOpen}
+        onClick={handleButtonClick}
         className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] px-2 py-2.5 rounded-lg transition-colors"
       >
         <div
@@ -85,8 +89,8 @@ export function UserCard({ role }: UserCardProps) {
 
       {isOpen && (
         <>
-          {/* Full-screen backdrop */}
-          <div className="fixed inset-0 z-[60]" onClick={() => setIsOpen(false)} />
+          {/* Backdrop — z-[65] is above sidebar (z-30) but below dropdown (z-[70]) */}
+          <div className="fixed inset-0 z-[65]" onClick={closeDropdown} />
 
           {/* Dropdown — fixed to viewport so it escapes sidebar stacking context */}
           <div
