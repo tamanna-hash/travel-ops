@@ -93,8 +93,10 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
 
   // Close on route change
   useEffect(() => {
-    onClose();
-  }, [pathname, onClose]);
+    if (open) {
+      onClose();
+    }
+  }, [pathname, open, onClose]);
 
   // Prevent body scroll when open
   useEffect(() => {
@@ -108,18 +110,36 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
     };
   }, [open]);
 
-  if (!open) return null;
+  // Handle escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        onClose();
+      }
+    };
+    
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [open, onClose]);
 
   return (
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+        className={`fixed inset-0 bg-black transition-opacity duration-300 z-40 md:hidden ${
+          open ? "bg-opacity-50" : "bg-opacity-0 pointer-events-none"
+        }`}
         onClick={onClose}
+        aria-hidden={!open}
       />
 
       {/* Drawer */}
-      <aside className="fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[#1b2559] text-white z-50 flex flex-col md:hidden overflow-y-auto">
+      <aside
+        className={`fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[#1b2559] text-white z-50 flex flex-col md:hidden overflow-y-auto transition-transform duration-300 ${
+          open ? "translate-x-0" : "-translate-x-full"
+        }`}
+        aria-hidden={!open}
+      >
         {/* Header */}
         <div className="p-4 border-b border-[#2d3a7c] flex items-center justify-between">
           <div className="flex items-center gap-2">

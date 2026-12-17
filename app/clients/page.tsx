@@ -124,7 +124,7 @@ export default function ClientsPage() {
   // Loading skeleton while Zustand hydrates
   if (!mounted) {
     return (
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="mb-6">
           <div className="h-7 w-40 bg-gray-200 rounded animate-pulse mb-2" />
           <div className="h-4 w-72 bg-gray-100 rounded animate-pulse" />
@@ -139,8 +139,7 @@ export default function ClientsPage() {
       {/* Page layout: table area + optional side panel */}
       <div className={`flex gap-6 ${panelClient ? "items-start" : ""}`}>
         {/* Main content */}
-        <div className="flex-1 min-w-0 p-4 md:p-6 max-w-full">
-          {/* Page header */}
+        <div className="flex-1 min-w-0 max-w-full">{/* Page header */}
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
             <div>
               <h1 className="text-2xl font-semibold text-gray-900">Client Directory</h1>

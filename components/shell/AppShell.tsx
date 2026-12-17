@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { AppSidebar } from "./AppSidebar";
 import { TopHeader } from "./TopHeader";
@@ -18,6 +18,9 @@ export function AppShell({ children }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
+  const handleMenuToggle = useCallback(() => setMobileMenuOpen(true), []);
+  const handleMenuClose = useCallback(() => setMobileMenuOpen(false), []);
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Desktop Sidebar - hidden on mobile */}
@@ -29,22 +32,22 @@ export function AppShell({ children }: AppShellProps) {
       <MobileNavDrawer
         role={role}
         open={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
+        onClose={handleMenuClose}
       />
 
       {/* Main Content Area */}
       <div
-        className={`transition-all duration-300 ${
+        className={`min-h-screen flex flex-col transition-all duration-300 ${
           sidebarCollapsed ? "md:ml-20" : "md:ml-64"
         }`}
       >
         {/* Top Header */}
         <TopHeader
-          onMenuClick={() => setMobileMenuOpen(true)}
+          onMenuClick={handleMenuToggle}
         />
 
         {/* Page Content */}
-        <main>{children}</main>
+        <main className="flex-1 p-6">{children}</main>
       </div>
     </div>
   );

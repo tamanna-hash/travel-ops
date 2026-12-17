@@ -45,7 +45,7 @@ export default function OwnerDashboard() {
   const recentActivities = getRecentActivities();
 
   return (
-    <div className="p-6 max-w-[1440px] mx-auto space-y-6">
+    <div className="max-w-[1280px] mx-auto space-y-6">
       {/* Page Header */}
       <div>
         <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
