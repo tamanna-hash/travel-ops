@@ -21,6 +21,8 @@ interface DemoState {
   applicationOfficers: Record<string, string>; // appId -> officerName
   correctionRequests: Record<string, CorrectionRequest>; // appId -> latest request
   documentVerifications: Record<string, boolean>;
+  documentPermissions: Record<string, string[]>; // docId -> array of permission keys
+  deletedDocuments: Set<string>; // docIds of deleted documents
   taskStatuses: Record<string, TaskStatus>;
   grants: Grant[];
   notifications: Notification[];
@@ -37,6 +39,8 @@ interface DemoState {
   assignOfficer: (appId: string, officerName: string) => void;
   requestCorrection: (appId: string, reason: string, requestedBy: string) => void;
   toggleDocumentVerification: (docId: string) => void;
+  updateDocumentPermissions: (docId: string, permissions: string[]) => void;
+  deleteDocument: (docId: string) => void;
   updateTaskStatus: (taskId: string, status: TaskStatus) => void;
   addGrant: (grant: Grant) => void;
   addNotification: (notification: Notification) => void;
@@ -51,6 +55,8 @@ const initialState = {
   applicationOfficers: {},
   correctionRequests: {},
   documentVerifications: {},
+  documentPermissions: {},
+  deletedDocuments: new Set<string>(),
   taskStatuses: {},
   grants: [],
   notifications: [],
@@ -96,6 +102,21 @@ export const useDemoStore = create<DemoState>()(
             [docId]: !state.documentVerifications[docId],
           },
         })),
+
+      updateDocumentPermissions: (docId, permissions) =>
+        set((state) => ({
+          documentPermissions: {
+            ...state.documentPermissions,
+            [docId]: permissions,
+          },
+        })),
+
+      deleteDocument: (docId) =>
+        set((state) => {
+          const newDeleted = new Set(state.deletedDocuments);
+          newDeleted.add(docId);
+          return { deletedDocuments: newDeleted };
+        }),
 
       updateTaskStatus: (taskId, status) =>
         set((state) => ({

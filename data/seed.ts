@@ -478,3 +478,9 @@ export function getAllClients(): Client[] {
   const { clients } = seedData();
   return clients;
 }
+
+// Convenience function to get all documents
+export function getAllDocuments(): Document[] {
+  const { documents } = seedData();
+  return documents;
+}
