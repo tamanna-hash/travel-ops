@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ChevronsUpDown, Check } from "lucide-react";
 import { AGENCIES } from "@/lib/constants";
 import type { AgencyId } from "@/types";
@@ -8,20 +8,34 @@ import type { AgencyId } from "@/types";
 export function AgencySwitcher() {
   const [selectedAgency, setSelectedAgency] = useState<AgencyId>("meridian-global");
   const [isOpen, setIsOpen] = useState(false);
+  const [dropdownPos, setDropdownPos] = useState({ top: 0, left: 0, width: 0 });
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const currentAgency = AGENCIES.find((a) => a.id === selectedAgency);
   const agencyInitial = currentAgency?.name.charAt(0) || "M";
 
+  const handleOpen = () => {
+    if (!isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setDropdownPos({
+        top: rect.bottom + 4,
+        left: rect.left,
+        width: rect.width,
+      });
+    }
+    setIsOpen((v) => !v);
+  };
+
   const handleSelect = (agencyId: AgencyId) => {
     setSelectedAgency(agencyId);
     setIsOpen(false);
-    // Agency filter will be implemented in later phases when data is consumed
   };
 
   return (
     <div className="relative">
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        ref={buttonRef}
+        onClick={handleOpen}
         className="w-full flex items-center gap-3 p-2.5 bg-[#2d3a7c] rounded-lg hover:bg-[#3a4a9c] transition-colors"
       >
         {/* Badge Circle */}
@@ -32,7 +46,7 @@ export function AgencySwitcher() {
         >
           {agencyInitial}
         </div>
-        
+
         {/* Name & Role */}
         <div className="flex-1 text-left min-w-0">
           <div className="text-sm font-semibold truncate">
@@ -42,7 +56,7 @@ export function AgencySwitcher() {
             Agency Owner
           </div>
         </div>
-        
+
         {/* Chevron */}
         <ChevronsUpDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
       </button>
@@ -50,17 +64,22 @@ export function AgencySwitcher() {
       {isOpen && (
         <>
           {/* Backdrop */}
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setIsOpen(false)}
-          />
+          <div className="fixed inset-0 z-[60]" onClick={() => setIsOpen(false)} />
 
-          {/* Dropdown */}
-          <div className="absolute top-full mt-1 left-0 right-0 bg-white text-gray-900 rounded-lg shadow-lg z-50 overflow-hidden border border-gray-200">
+          {/* Dropdown — fixed to viewport */}
+          <div
+            className="fixed z-[70] bg-white text-gray-900 rounded-lg shadow-xl border border-gray-200 overflow-hidden"
+            style={{
+              top: dropdownPos.top,
+              left: dropdownPos.left,
+              width: dropdownPos.width,
+              minWidth: 200,
+            }}
+          >
             {AGENCIES.map((agency) => {
               const initial = agency.name.charAt(0);
               const isSelected = agency.id === selectedAgency;
-              
+
               return (
                 <button
                   key={agency.id}

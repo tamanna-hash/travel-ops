@@ -101,7 +101,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
       } flex flex-col flex-shrink-0 relative`}
     >
       {/* Header - Logo & Agency Switcher */}
-      <div className="p-4 border-b border-[#2d3a7c] overflow-hidden">
+      <div className="p-4 border-b border-[#2d3a7c]">
         {!collapsed ? (
           <>
             {/* Logo */}
@@ -180,7 +180,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
 
       {/* User Card at Bottom */}
       {!collapsed && (
-        <div className="border-t border-[#2d3a7c] p-4 overflow-hidden">
+        <div className="border-t border-[#2d3a7c] p-4">
           <UserCard role={role} />
         </div>
       )}

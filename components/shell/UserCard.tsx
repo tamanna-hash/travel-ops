@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { User, ChevronDown, LogOut, RefreshCw } from "lucide-react";
 import { setActiveRoleClient } from "@/lib/cookies";
@@ -15,6 +15,8 @@ interface UserCardProps {
 export function UserCard({ role }: UserCardProps) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [dropdownPos, setDropdownPos] = useState({ bottom: 0, left: 0, width: 0 });
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const resetDemo = useDemoStore((state) => state.resetDemo);
 
   const userName = role === "owner" ? "Elena Vance" : "Alistair Sterling";
@@ -22,6 +24,24 @@ export function UserCard({ role }: UserCardProps) {
     role === "owner"
       ? "elena@meridianglobal.io"
       : "a.sterling@ukprocessing.co.uk";
+
+  // Calculate fixed position when opening so the dropdown appears above the button
+  const handleOpen = () => {
+    if (!isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setDropdownPos({
+        bottom: window.innerHeight - rect.top + 8,
+        left: rect.left,
+        width: rect.width,
+      });
+    }
+    setIsOpen((v) => !v);
+  };
+
+  // Close on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [router]);
 
   const handleRoleSwitch = () => {
     const newRole: Role = role === "owner" ? "officer" : "owner";
@@ -41,7 +61,8 @@ export function UserCard({ role }: UserCardProps) {
   return (
     <div className="relative">
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        ref={buttonRef}
+        onClick={handleOpen}
         className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] px-2 py-2.5 rounded-lg transition-colors"
       >
         <div
@@ -64,19 +85,27 @@ export function UserCard({ role }: UserCardProps) {
 
       {isOpen && (
         <>
-          {/* Backdrop */}
-          <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
+          {/* Full-screen backdrop */}
+          <div className="fixed inset-0 z-[60]" onClick={() => setIsOpen(false)} />
 
-          {/* Dropdown Menu */}
-          <div className="absolute bottom-full mb-2 left-0 right-0 bg-white text-gray-900 rounded shadow-lg z-50 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-200">
-              <div className="font-medium text-sm">{userName}</div>
-              <div className="text-xs text-gray-500">{userEmail}</div>
+          {/* Dropdown — fixed to viewport so it escapes sidebar stacking context */}
+          <div
+            className="fixed z-[70] bg-white text-gray-900 rounded-lg shadow-xl border border-gray-200 overflow-hidden"
+            style={{
+              bottom: dropdownPos.bottom,
+              left: dropdownPos.left,
+              width: dropdownPos.width,
+              minWidth: 220,
+            }}
+          >
+            <div className="px-4 py-3 border-b border-gray-100">
+              <div className="font-semibold text-sm text-gray-900">{userName}</div>
+              <div className="text-xs text-gray-500 font-mono truncate">{userEmail}</div>
             </div>
 
             <button
               onClick={handleRoleSwitch}
-              className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50 transition-colors flex items-center gap-2 text-gray-700"
             >
               <User className="w-4 h-4" />
               Switch to {role === "owner" ? "Officer" : "Owner"} View
@@ -84,19 +113,19 @@ export function UserCard({ role }: UserCardProps) {
 
             <button
               onClick={handleResetDemo}
-              className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50 transition-colors flex items-center gap-2 text-gray-700"
             >
               <RefreshCw className="w-4 h-4" />
               Reset Demo Data
             </button>
 
-            <div className="border-t border-gray-200">
+            <div className="border-t border-gray-100">
               <button
                 onClick={() => {
                   toast.info("Sign out is not available in demo mode");
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 transition-colors flex items-center gap-2 text-red-600"
+                className="w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50 transition-colors flex items-center gap-2 text-red-600"
               >
                 <LogOut className="w-4 h-4" />
                 Sign Out
