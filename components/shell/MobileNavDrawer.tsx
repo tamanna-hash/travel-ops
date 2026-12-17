@@ -125,13 +125,13 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
   return (
     <>
       {/* Backdrop */}
-      <div
-        className={`fixed inset-0 bg-black transition-opacity duration-300 z-40 md:hidden ${
-          open ? "bg-opacity-50" : "bg-opacity-0 pointer-events-none"
-        }`}
-        onClick={onClose}
-        aria-hidden={!open}
-      />
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
 
       {/* Drawer */}
       <aside

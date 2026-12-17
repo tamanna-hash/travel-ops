@@ -52,3 +52,6 @@ pnpm-debug.log*
 # Assessment instructions — do not commit
 docs/assessment.pdf
 TravelOps_Intern_Assesment.pdf
+
+# Screenshots (audit artifacts — large binary files, not needed in repo)
+screenshots/
