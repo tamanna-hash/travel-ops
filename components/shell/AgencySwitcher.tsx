@@ -25,7 +25,11 @@ export function AgencySwitcher() {
         className="w-full flex items-center gap-3 p-2.5 bg-[#2d3a7c] rounded-lg hover:bg-[#3a4a9c] transition-colors"
       >
         {/* Badge Circle */}
-        <div className="w-8 h-8 bg-[#2563EB] rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0">
+        <div
+          className="w-8 h-8 bg-[#2563EB] rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0 select-none"
+          style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}
+          aria-hidden="true"
+        >
           {agencyInitial}
         </div>
         
@@ -65,9 +69,13 @@ export function AgencySwitcher() {
                     isSelected ? "bg-blue-50" : ""
                   }`}
                 >
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center font-semibold text-xs ${
-                    isSelected ? "bg-[#2563EB] text-white" : "bg-gray-200 text-gray-700"
-                  }`}>
+                  <div
+                    className={`w-6 h-6 rounded-full flex items-center justify-center font-semibold text-xs select-none ${
+                      isSelected ? "bg-[#2563EB] text-white" : "bg-gray-200 text-gray-700"
+                    }`}
+                    style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}
+                    aria-hidden="true"
+                  >
                     {initial}
                   </div>
                   <span className="flex-1 text-sm">{agency.name}</span>

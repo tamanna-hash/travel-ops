@@ -44,11 +44,12 @@ export function UserCard({ role }: UserCardProps) {
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] px-2 py-2.5 rounded-lg transition-colors"
       >
-        <div className="w-10 h-10 bg-[#2563EB] rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0">
-          {userName
-            .split(" ")
-            .map((n) => n[0])
-            .join("")}
+        <div
+          className="w-10 h-10 bg-[#2563EB] rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0 select-none"
+          style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif', letterSpacing: '0.02em' }}
+          aria-hidden="true"
+        >
+          {userName.split(" ").map((n) => n[0]).join("")}
         </div>
         <div className="flex-1 text-left min-w-0">
           <div className="text-sm font-medium truncate">{userName}</div>
