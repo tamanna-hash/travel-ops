@@ -97,10 +97,10 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
     <aside
       className={`sticky top-0 h-screen bg-[#1b2559] text-white transition-all duration-300 ${
         collapsed ? "w-20" : "w-64"
-      } flex flex-col flex-shrink-0 overflow-hidden relative`}
+      } flex flex-col flex-shrink-0 relative`}
     >
       {/* Header */}
-      <div className="p-4 border-b border-[#2d3a7c]">
+      <div className="p-4 border-b border-[#2d3a7c] overflow-hidden">
         <div className="flex items-center justify-between">
           {!collapsed && (
             <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-4">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-4">
         {navGroups.map((group) => (
           <div key={group.label} className="mb-6">
             {!collapsed && (
@@ -181,7 +181,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
 
       {/* User Card at Bottom */}
       {!collapsed && (
-        <div className="border-t border-[#2d3a7c] p-4">
+        <div className="border-t border-[#2d3a7c] p-4 overflow-hidden">
           <UserCard role={role} />
         </div>
       )}

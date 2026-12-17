@@ -91,12 +91,11 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
   const pathname = usePathname();
   const navGroups = role === "owner" ? ownerNavGroups : officerNavGroups;
 
-  // Close on route change
+  // Close when the route changes (user tapped a nav link)
   useEffect(() => {
-    if (open) {
-      onClose();
-    }
-  }, [pathname, open, onClose]);
+    onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   // Prevent body scroll when open
   useEffect(() => {
@@ -124,7 +123,7 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
 
   return (
     <>
-      {/* Backdrop */}
+      {/* Backdrop — only rendered when open */}
       {open && (
         <div
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
@@ -133,12 +132,14 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
         />
       )}
 
-      {/* Drawer */}
+      {/* Drawer — always in DOM for smooth CSS transition, but pointer-events blocked when closed */}
       <aside
-        className={`fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[#1b2559] text-white z-50 flex flex-col md:hidden overflow-y-auto transition-transform duration-300 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed left-0 top-0 h-screen w-80 max-w-[85vw] bg-[#1b2559] text-white z-50 flex flex-col overflow-y-auto transition-transform duration-300 md:hidden ${
+          open ? "translate-x-0" : "-translate-x-full pointer-events-none"
         }`}
         aria-hidden={!open}
+        aria-modal={open}
+        role="dialog"
       >
         {/* Header */}
         <div className="p-4 border-b border-[#2d3a7c] flex items-center justify-between">
