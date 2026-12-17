@@ -15,11 +15,20 @@ interface CorrectionRequest {
   requestedAt: string;
 }
 
+interface ApplicationReview {
+  applicationId: string;
+  action: "approved" | "rejected" | "correction-requested";
+  reason?: string; // Required for reject and correction-requested
+  reviewedBy: string;
+  reviewedAt: string;
+}
+
 interface DemoState {
   // Mutable state
   applicationStatuses: Record<string, Status>;
   applicationOfficers: Record<string, string>; // appId -> officerName
   correctionRequests: Record<string, CorrectionRequest>; // appId -> latest request
+  applicationReviews: Record<string, ApplicationReview>; // appId -> latest review
   documentVerifications: Record<string, boolean>;
   documentPermissions: Record<string, string[]>; // docId -> array of permission keys
   deletedDocuments: Set<string>; // docIds of deleted documents
@@ -40,6 +49,9 @@ interface DemoState {
   updateApplicationStatus: (appId: string, status: Status) => void;
   assignOfficer: (appId: string, officerName: string) => void;
   requestCorrection: (appId: string, reason: string, requestedBy: string) => void;
+  approveApplication: (appId: string, reviewedBy: string) => void;
+  rejectApplication: (appId: string, reason: string, reviewedBy: string) => void;
+  requestApplicationCorrection: (appId: string, reason: string, reviewedBy: string) => void;
   toggleDocumentVerification: (docId: string) => void;
   updateDocumentPermissions: (docId: string, permissions: string[]) => void;
   deleteDocument: (docId: string) => void;
@@ -58,6 +70,7 @@ const initialState = {
   applicationStatuses: {},
   applicationOfficers: {},
   correctionRequests: {},
+  applicationReviews: {},
   documentVerifications: {},
   documentPermissions: {},
   deletedDocuments: new Set<string>(),
@@ -97,6 +110,59 @@ export const useDemoStore = create<DemoState>()(
               reason,
               requestedBy,
               requestedAt: new Date().toISOString(),
+            },
+          },
+        })),
+
+      approveApplication: (appId, reviewedBy) =>
+        set((state) => ({
+          applicationStatuses: { ...state.applicationStatuses, [appId]: "approved" },
+          applicationReviews: {
+            ...state.applicationReviews,
+            [appId]: {
+              applicationId: appId,
+              action: "approved",
+              reviewedBy,
+              reviewedAt: new Date().toISOString(),
+            },
+          },
+        })),
+
+      rejectApplication: (appId, reason, reviewedBy) =>
+        set((state) => ({
+          applicationStatuses: { ...state.applicationStatuses, [appId]: "rejected" },
+          applicationReviews: {
+            ...state.applicationReviews,
+            [appId]: {
+              applicationId: appId,
+              action: "rejected",
+              reason,
+              reviewedBy,
+              reviewedAt: new Date().toISOString(),
+            },
+          },
+        })),
+
+      requestApplicationCorrection: (appId, reason, reviewedBy) =>
+        set((state) => ({
+          applicationStatuses: { ...state.applicationStatuses, [appId]: "docs-pending" },
+          correctionRequests: {
+            ...state.correctionRequests,
+            [appId]: {
+              applicationId: appId,
+              reason,
+              requestedBy: reviewedBy,
+              requestedAt: new Date().toISOString(),
+            },
+          },
+          applicationReviews: {
+            ...state.applicationReviews,
+            [appId]: {
+              applicationId: appId,
+              action: "correction-requested",
+              reason,
+              reviewedBy,
+              reviewedAt: new Date().toISOString(),
             },
           },
         })),
