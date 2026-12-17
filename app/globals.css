@@ -1,12 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors — Brand / Structural */
+  /* Fonts — injected via next/font variables on <body> */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "JetBrains Mono", monospace;
+
+  /* Brand colors */
   --color-navy: #1b2559;
   --color-navy-active: #2d3a7c;
+
+  /* Surfaces */
   --color-surface: #ffffff;
-  --color-bg: #f4f5f7;
+  --color-bg: #F5F7FA;
   --color-border: #e5e7eb;
+
+  /* Text */
   --color-text-primary: #111827;
   --color-text-secondary: #6b7280;
   --color-text-inverse: #ffffff;
@@ -28,53 +37,51 @@
   --color-priority-normal: #2563eb;
   --color-priority-low: #6b7280;
   --color-priority-urgent: #dc2626;
-  --color-priority-blocked: #f59e0b;
-  --color-priority-done: #16a34a;
 
-  /* Action button colors */
+  /* Action colors */
   --color-action-primary: #1d4ed8;
   --color-action-danger: #dc2626;
   --color-action-success: #16a34a;
   --color-action-warning: #d97706;
-  --color-action-secondary: #374151;
 
   /* Callout backgrounds */
   --color-callout-warning: #fef3c7;
   --color-callout-info: #eff6ff;
   --color-callout-success: #f0fdf4;
-
-  /* Typography */
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-
-  /* Spacing */
-  --spacing-1: 0.25rem;
-  --spacing-2: 0.5rem;
-  --spacing-3: 0.75rem;
-  --spacing-4: 1rem;
-  --spacing-6: 1.5rem;
-  --spacing-8: 2rem;
-
-  /* Radii */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-full: 9999px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  /* Reset inside a layer so Tailwind utilities take precedence */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
-  line-height: 1.5;
-}
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
 
-#__next {
-  min-height: 100vh;
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F7FA;
+    color: #111827;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* Headings use display font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.3;
+  }
+
+  /* Monospace elements */
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
 }
