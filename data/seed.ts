@@ -466,3 +466,15 @@ export function seedData() {
     activities,
   };
 }
+
+// Convenience function to get all applications (active + approved)
+export function getAllApplications(): Application[] {
+  const { applications } = seedData();
+  return applications;
+}
+
+// Convenience function to get all clients
+export function getAllClients(): Client[] {
+  const { clients } = seedData();
+  return clients;
+}

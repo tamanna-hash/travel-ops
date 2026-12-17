@@ -8,9 +8,18 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Status, TaskStatus, Notification, Grant, Client } from "@/types";
 
+interface CorrectionRequest {
+  applicationId: string;
+  reason: string;
+  requestedBy: string;
+  requestedAt: string;
+}
+
 interface DemoState {
   // Mutable state
   applicationStatuses: Record<string, Status>;
+  applicationOfficers: Record<string, string>; // appId -> officerName
+  correctionRequests: Record<string, CorrectionRequest>; // appId -> latest request
   documentVerifications: Record<string, boolean>;
   taskStatuses: Record<string, TaskStatus>;
   grants: Grant[];
@@ -25,6 +34,8 @@ interface DemoState {
   // Actions
   setHydrated: (hydrated: boolean) => void;
   updateApplicationStatus: (appId: string, status: Status) => void;
+  assignOfficer: (appId: string, officerName: string) => void;
+  requestCorrection: (appId: string, reason: string, requestedBy: string) => void;
   toggleDocumentVerification: (docId: string) => void;
   updateTaskStatus: (taskId: string, status: TaskStatus) => void;
   addGrant: (grant: Grant) => void;
@@ -37,6 +48,8 @@ interface DemoState {
 
 const initialState = {
   applicationStatuses: {},
+  applicationOfficers: {},
+  correctionRequests: {},
   documentVerifications: {},
   taskStatuses: {},
   grants: [],
@@ -56,6 +69,24 @@ export const useDemoStore = create<DemoState>()(
       updateApplicationStatus: (appId, status) =>
         set((state) => ({
           applicationStatuses: { ...state.applicationStatuses, [appId]: status },
+        })),
+
+      assignOfficer: (appId, officerName) =>
+        set((state) => ({
+          applicationOfficers: { ...state.applicationOfficers, [appId]: officerName },
+        })),
+
+      requestCorrection: (appId, reason, requestedBy) =>
+        set((state) => ({
+          correctionRequests: {
+            ...state.correctionRequests,
+            [appId]: {
+              applicationId: appId,
+              reason,
+              requestedBy,
+              requestedAt: new Date().toISOString(),
+            },
+          },
         })),
 
       toggleDocumentVerification: (docId) =>
