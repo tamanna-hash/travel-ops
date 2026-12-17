@@ -22,10 +22,14 @@ export function AppShell({ children }: AppShellProps) {
   const handleMenuClose = useCallback(() => setMobileMenuOpen(false), []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-gray-50">
       {/* Desktop Sidebar - hidden on mobile */}
       <div className="hidden md:block">
-        <AppSidebar role={role} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <AppSidebar 
+          role={role} 
+          collapsed={sidebarCollapsed} 
+          onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)} 
+        />
       </div>
 
       {/* Mobile Drawer */}
@@ -35,16 +39,10 @@ export function AppShell({ children }: AppShellProps) {
         onClose={handleMenuClose}
       />
 
-      {/* Main Content Area */}
-      <div
-        className={`min-h-screen flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? "md:ml-20" : "md:ml-64"
-        }`}
-      >
+      {/* Main Content Area - sibling to sidebar */}
+      <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Header */}
-        <TopHeader
-          onMenuClick={handleMenuToggle}
-        />
+        <TopHeader onMenuClick={handleMenuToggle} />
 
         {/* Page Content */}
         <main className="flex-1 p-6">{children}</main>

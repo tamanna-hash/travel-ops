@@ -95,9 +95,9 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
 
   return (
     <aside
-      className={`fixed left-0 top-0 h-screen bg-[#1b2559] text-white transition-all duration-300 ${
+      className={`sticky top-0 h-screen bg-[#1b2559] text-white transition-all duration-300 ${
         collapsed ? "w-20" : "w-64"
-      } flex flex-col z-40`}
+      } flex flex-col flex-shrink-0 overflow-hidden relative`}
     >
       {/* Header */}
       <div className="p-4 border-b border-[#2d3a7c]">
@@ -132,7 +132,7 @@ export function AppSidebar({ role, collapsed = false, onToggleCollapse }: AppSid
       {onToggleCollapse && (
         <button
           onClick={onToggleCollapse}
-          className="absolute -right-3 top-20 bg-[#1b2559] border border-[#2d3a7c] rounded-full p-1 hover:bg-[#2d3a7c] transition-colors"
+          className="absolute -right-3 top-20 bg-[#1b2559] border border-[#2d3a7c] rounded-full p-1 hover:bg-[#2d3a7c] transition-colors z-10"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? (
