@@ -1,55 +1,64 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Menu, Search, Plus, Bell, HelpCircle, User } from "lucide-react";
+import { Menu, Search, Plus, Bell, HelpCircle, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
+import { format } from "date-fns";
 
 interface TopHeaderProps {
   onMenuClick: () => void;
 }
 
-const breadcrumbMap: Record<string, string> = {
-  "/": "Dashboard",
-  "/clients": "Clients",
-  "/applications": "Visa Applications",
-  "/documents": "Document Center",
-  "/tasks": "Tasks",
-  "/officer": "Officer Dashboard",
-  "/officer/cases": "Authorized Cases",
-  "/not-implemented": "Feature Not Available",
+const breadcrumbMap: Record<string, { section: string; page: string }> = {
+  "/": { section: "Overview", page: "Dashboard" },
+  "/clients": { section: "Customer Management", page: "Clients" },
+  "/applications": { section: "Work Management", page: "Visa Applications" },
+  "/documents": { section: "Document Management", page: "Document Center" },
+  "/tasks": { section: "Work Management", page: "Tasks" },
+  "/officer": { section: "Officer Workspace", page: "Dashboard" },
+  "/officer/cases": { section: "Officer Workspace", page: "Authorized Cases" },
 };
 
 export function TopHeader({ onMenuClick }: TopHeaderProps) {
   const pathname = usePathname();
 
-  let breadcrumb = breadcrumbMap[pathname] ?? "TravelOps";
-  if (pathname.startsWith("/clients/")) breadcrumb = "Clients / Profile";
-  else if (pathname.startsWith("/applications/")) breadcrumb = "Visa Applications / Detail";
-  else if (pathname.startsWith("/officer/applications/")) breadcrumb = "Authorized Cases / Review";
+  const breadcrumb = breadcrumbMap[pathname] ?? { section: "TravelOps", page: "" };
+  
+  // Date range: 30 days ending today (07 Dec 2026)
+  const endDate = new Date("2026-12-07");
+  const startDate = new Date(endDate);
+  startDate.setDate(startDate.getDate() - 30);
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
-      <div className="flex items-center justify-between px-4 md:px-6 h-16">
+    <header className="bg-white border-b border-[#E5E7EB] sticky top-0 z-30">
+      <div className="flex items-center justify-between px-4 md:px-6 h-14">
         {/* Left: Mobile Menu + Breadcrumb */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-1 min-w-0">
           <button
             onClick={onMenuClick}
-            className="md:hidden p-2 hover:bg-gray-100 rounded transition-colors"
+            className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <nav aria-label="Breadcrumb" className="text-sm text-gray-600">
-            <span className="font-medium text-gray-900">{breadcrumb}</span>
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-2 text-sm text-[#6B7280]">
+            <span>{breadcrumb.section}</span>
+            {breadcrumb.page && (
+              <>
+                <ChevronRight className="w-4 h-4" />
+                <span className="font-medium text-[#111827]">{breadcrumb.page}</span>
+              </>
+            )}
           </nav>
         </div>
 
-        {/* Right: Actions */}
-        <div className="flex items-center gap-2">
+        {/* Right: Search, Agency Status, Date Range, Actions */}
+        <div className="flex items-center gap-3">
           {/* Search */}
           <button
-            className="hidden sm:flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded transition-colors text-sm text-gray-600"
+            className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F9FAFB] hover:bg-[#F3F4F6] border border-[#E5E7EB] rounded-lg transition-colors text-sm text-[#6B7280]"
             onClick={() =>
               toast.info("Search not available in demo mode", {
                 description: "⌘K — full-text search would be powered by backend",
@@ -57,15 +66,25 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
             }
           >
             <Search className="w-4 h-4" />
-            <span className="hidden lg:inline">Search</span>
-            <kbd className="hidden lg:inline px-1.5 py-0.5 bg-white border border-gray-300 rounded text-xs">
+            <kbd className="px-1.5 py-0.5 bg-white border border-[#E5E7EB] rounded text-xs font-mono">
               ⌘K
             </kbd>
           </button>
 
-          {/* Quick Create */}
+          {/* Agency Status Chip */}
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg">
+            <div className="w-2 h-2 bg-[#22C55E] rounded-full" />
+            <span className="text-sm font-medium text-[#111827]">Meridian Global</span>
+          </div>
+
+          {/* Date Range */}
+          <div className="hidden xl:flex items-center px-3 py-1.5 text-sm text-[#6B7280]">
+            {format(startDate, "dd MMM")} – {format(endDate, "dd MMM yyyy")}
+          </div>
+
+          {/* Quick Create (mobile shows icon only) */}
           <button
-            className="flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors text-sm font-medium"
+            className="flex items-center gap-2 px-3 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg transition-colors text-sm font-medium"
             onClick={() =>
               toast.info("Quick Create — demo mode", {
                 description: "Use the Add buttons within each module to create records",
@@ -78,34 +97,25 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
 
           {/* Notifications */}
           <button
-            className="relative p-2 hover:bg-gray-100 rounded transition-colors"
+            className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors"
             onClick={() =>
               toast.info("Notification centre not available in this demo")
             }
             aria-label="Notifications"
           >
-            <Bell className="w-5 h-5 text-gray-600" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
+            <Bell className="w-5 h-5 text-[#6B7280]" />
+            <span className="absolute top-1 right-1 w-2 h-2 bg-[#EF4444] rounded-full" />
           </button>
 
           {/* Help */}
           <button
-            className="p-2 hover:bg-gray-100 rounded transition-colors"
+            className="hidden md:block p-2 hover:bg-gray-100 rounded-lg transition-colors"
             onClick={() =>
               toast.info("Help not available in demo mode")
             }
             aria-label="Help"
           >
-            <HelpCircle className="w-5 h-5 text-gray-600" />
-          </button>
-
-          {/* User Avatar visible only on mobile — opens sidebar drawer via menu button */}
-          <button
-            className="md:hidden p-2 hover:bg-gray-100 rounded transition-colors"
-            aria-label="Open menu"
-            onClick={onMenuClick}
-          >
-            <User className="w-5 h-5 text-gray-600" />
+            <HelpCircle className="w-5 h-5 text-[#6B7280]" />
           </button>
         </div>
       </div>

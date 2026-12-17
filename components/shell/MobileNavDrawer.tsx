@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { X, Send } from "lucide-react";
 import { AgencySwitcher } from "./AgencySwitcher";
 import { UserCard } from "./UserCard";
 import type { Role } from "@/types";
@@ -144,17 +144,17 @@ export function MobileNavDrawer({ role, open, onClose }: MobileNavDrawerProps) {
         {/* Header */}
         <div className="p-4 border-b border-[#2d3a7c] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center font-bold text-sm">
-              TO
+            <div className="w-8 h-8 bg-[#2563EB] rounded-lg flex items-center justify-center">
+              <Send className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold">TravelOps</span>
-            <span className="text-xs bg-[#2d3a7c] px-2 py-0.5 rounded">
-              {role === "owner" ? "ENT" : "CPO"}
+            <span className="font-semibold" style={{ fontFamily: 'var(--font-display)' }}>TravelOps</span>
+            <span className="text-[10px] bg-[#2d3a7c] px-1.5 py-0.5 rounded font-medium">
+              ENT
             </span>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-[#2d3a7c] rounded transition-colors"
+            className="p-2 hover:bg-[#2d3a7c] rounded-lg transition-colors"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />

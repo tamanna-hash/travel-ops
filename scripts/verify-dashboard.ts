@@ -8,10 +8,10 @@ import { TODAY } from "../lib/constants";
 import {
   getTotalClients,
   getActiveApplications,
-  getPendingDocuments,
+  getSuccessRate,
   getApprovedThisMonth,
   getRejectedApplications,
-  getCriticalTasks,
+  getOverdueTasks,
   getMonthlyTrend,
   getCountryDistribution,
   getPipelineByStage,
@@ -39,10 +39,9 @@ const expectedActiveApps = data.applications.filter((a) =>
 ).length;
 console.log(`✓ Active Applications: ${activeApps} (expected: ${expectedActiveApps}) - ${activeApps === expectedActiveApps ? "PASS" : "FAIL"}`);
 
-// 3. Pending Documents
-const pendingDocs = getPendingDocuments();
-const expectedPendingDocs = data.applications.filter((a) => a.status === "docs-pending").length;
-console.log(`✓ Pending Documents: ${pendingDocs} (expected: ${expectedPendingDocs}) - ${pendingDocs === expectedPendingDocs ? "PASS" : "FAIL"}`);
+// 3. Success Rate
+const successRate = getSuccessRate();
+console.log(`✓ Success Rate: ${successRate}`);
 
 // 4. Approved This Month
 const approvedThisMonth = getApprovedThisMonth();
@@ -54,13 +53,13 @@ const rejected = getRejectedApplications();
 const expectedRejected = data.applications.filter((a) => a.status === "rejected").length;
 console.log(`✓ Rejected: ${rejected} (expected: ${expectedRejected}) - ${rejected === expectedRejected ? "PASS" : "FAIL"}`);
 
-// 6. Critical Tasks
-const criticalTasks = getCriticalTasks();
-const expectedCritical = data.tasks.filter((t) => {
+// 6. Overdue Tasks
+const overdueTasks = getOverdueTasks();
+const expectedOverdue = data.tasks.filter((t) => {
   const dueDate = new Date(t.dueDate);
-  return dueDate < TODAY && t.status !== "completed" && t.priority === "high";
+  return dueDate < TODAY && t.status !== "completed";
 }).length;
-console.log(`✓ Critical Tasks: ${criticalTasks} (expected: ${expectedCritical}) - ${criticalTasks === expectedCritical ? "PASS" : "FAIL"}`);
+console.log(`✓ Overdue Tasks: ${overdueTasks} (expected: ${expectedOverdue}) - ${overdueTasks === expectedOverdue ? "PASS" : "FAIL"}`);
 
 console.log();
 console.log("=== MONTHLY TREND VERIFICATION ===");

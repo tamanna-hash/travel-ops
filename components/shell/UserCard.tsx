@@ -17,10 +17,10 @@ export function UserCard({ role }: UserCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const resetDemo = useDemoStore((state) => state.resetDemo);
 
-  const userName = role === "owner" ? "Sarah Jenkins" : "Alistair Sterling";
+  const userName = role === "owner" ? "Elena Vance" : "Alistair Sterling";
   const userEmail =
     role === "owner"
-      ? "s.jenkins@meridian.co"
+      ? "elena@meridianglobal.io"
       : "a.sterling@ukprocessing.co.uk";
 
   const handleRoleSwitch = () => {
@@ -42,22 +42,22 @@ export function UserCard({ role }: UserCardProps) {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] p-2 rounded transition-colors"
+        className="w-full flex items-center gap-3 hover:bg-[#2d3a7c] px-2 py-2.5 rounded-lg transition-colors"
       >
-        <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-semibold">
+        <div className="w-10 h-10 bg-[#2563EB] rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0">
           {userName
             .split(" ")
             .map((n) => n[0])
             .join("")}
         </div>
-        <div className="flex-1 text-left">
-          <div className="text-sm font-medium">{userName}</div>
-          <div className="text-xs text-gray-400">
-            {role === "owner" ? "Agency Owner" : "Country Officer"}
+        <div className="flex-1 text-left min-w-0">
+          <div className="text-sm font-medium truncate">{userName}</div>
+          <div className="text-xs text-gray-400 truncate font-mono">
+            {userEmail}
           </div>
         </div>
         <ChevronDown
-          className={`w-4 h-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`w-4 h-4 text-gray-400 transition-transform flex-shrink-0 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 

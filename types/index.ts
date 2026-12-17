@@ -57,6 +57,7 @@ export interface Application {
   createdAt: string;
   submittedAt?: string;
   approvedAt?: string;
+  rejectedAt?: string;
 }
 
 export interface Document {

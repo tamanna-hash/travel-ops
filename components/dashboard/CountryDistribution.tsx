@@ -1,41 +1,58 @@
 "use client";
 
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-
 interface CountryDistributionProps {
   data: Array<{ country: string; count: number; color: string }>;
 }
 
 export function CountryDistribution({ data }: CountryDistributionProps) {
+  // Calculate total for percentages
+  const total = data.reduce((sum, item) => sum + item.count, 0);
+
+  // Country colors matching design
+  const countryColors: Record<string, string> = {
+    "UK": "#3B82F6",
+    "Canada": "#10B981",
+    "Germany": "#F59E0B",
+    "France": "#8B5CF6",
+    "Australia": "#EC4899",
+  };
+
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">Applications by Country</h3>
-      <div className="h-[300px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis
-              dataKey="country"
-              stroke="#6b7280"
-              fontSize={12}
-              tickLine={false}
-            />
-            <YAxis
-              stroke="#6b7280"
-              fontSize={12}
-              tickLine={false}
-            />
-            <Tooltip
-              contentStyle={{
-                backgroundColor: "#fff",
-                border: "1px solid #e5e7eb",
-                borderRadius: "6px",
-              }}
-              cursor={{ fill: "rgba(59, 130, 246, 0.1)" }}
-            />
-            <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+    <div className="bg-white rounded-lg border border-[#E5E7EB] p-6 shadow-sm">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-lg font-semibold text-[#111827]" style={{ fontFamily: 'var(--font-display)' }}>
+          Applications by Country
+        </h3>
+        <span className="text-sm text-[#6B7280]">
+          {total} total applications
+        </span>
+      </div>
+      
+      <div className="space-y-4">
+        {data.map((item) => {
+          const percentage = Math.round((item.count / total) * 100);
+          const barColor = countryColors[item.country] || "#3B82F6";
+          
+          return (
+            <div key={item.country} className="space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-medium text-[#111827]">{item.country}</span>
+                <span className="font-mono text-[#6B7280]">
+                  {item.count} ({percentage}%)
+                </span>
+              </div>
+              <div className="w-full bg-[#F3F4F6] rounded-full h-2.5 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${percentage}%`,
+                    backgroundColor: barColor,
+                  }}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

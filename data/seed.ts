@@ -25,6 +25,8 @@ import {
   TARGET_DISTRIBUTION,
   TARGET_PIPELINE,
   TARGET_APPROVED_LAST_30_DAYS,
+  TARGET_REJECTED_ACTIVE,
+  TARGET_OVERDUE_TASKS,
   HERO_CLIENT_ID,
   HERO_APP_ID,
   HERO_APP_STATUS,
@@ -185,7 +187,8 @@ export function generateApplications(clients: Client[]): Application[] {
     }
   });
 
-  // Pipeline stages: docs-pending 74, verification 58, officer-review 84, submitted 92, processing 78
+  // Pipeline stages: docs-pending 74, verification 58, officer-review 84, submitted 92, processing 78, rejected 9
+  // Total active: 386 (includes 9 rejected)
   const statusPool: Status[] = [];
   
   // Hero app has officer-review, so we need 83 more officer-review (not 84)
@@ -202,6 +205,11 @@ export function generateApplications(clients: Client[]): Application[] {
       statusPool.push(status as Status);
     }
   });
+
+  // Add 9 rejected applications to reach 386 total active
+  for (let i = 0; i < TARGET_REJECTED_ACTIVE; i++) {
+    statusPool.push("rejected");
+  }
 
   // Hero application first
   applications.push({
@@ -240,6 +248,7 @@ export function generateApplications(clients: Client[]): Application[] {
       agencyId: client.agencyId,
       createdAt: pastDate(randInt(30, 180)),
       submittedAt: ["submitted", "processing"].includes(status) ? pastDate(randInt(1, 20)) : undefined,
+      rejectedAt: status === "rejected" ? pastDate(randInt(5, 25)) : undefined,
     });
   }
 
@@ -332,6 +341,10 @@ export function generateTasks(applications: Application[]): Task[] {
   const statuses: TaskStatus[] = ["todo", "in-progress", "blocked", "completed"];
 
   applications.slice(0, 80).forEach((app, idx) => {
+    // First 18 tasks are overdue (past due date)
+    const isOverdue = idx < TARGET_OVERDUE_TASKS;
+    const dueDate = isOverdue ? pastDate(randInt(1, 10)) : app.dueDate;
+
     tasks.push({
       id: `TASK-${idx}`,
       title: pick(taskTitles),
@@ -340,7 +353,7 @@ export function generateTasks(applications: Application[]): Task[] {
       status: pick(statuses),
       priority: app.priority,
       assignees: pickN(staffNames, randInt(1, 2)),
-      dueDate: app.dueDate,
+      dueDate,
       subtasks: Array.from({ length: randInt(2, 5) }, (_, i) => ({
         id: `SUB-${idx}-${i}`,
         title: `Subtask ${i + 1}`,

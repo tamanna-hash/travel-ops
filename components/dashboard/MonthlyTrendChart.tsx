@@ -1,6 +1,6 @@
 "use client";
 
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 interface MonthlyTrendChartProps {
   data: Array<{ month: string; submitted: number; approved: number }>;
@@ -8,54 +8,66 @@ interface MonthlyTrendChartProps {
 
 export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">Monthly Application Trends</h3>
+    <div className="bg-white rounded-lg border border-[#E5E7EB] p-6 shadow-sm">
+      <h3 className="text-lg font-semibold text-[#111827] mb-6" style={{ fontFamily: 'var(--font-display)' }}>
+        Monthly Application Trends
+      </h3>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+          <BarChart 
+            data={data} 
+            margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
+            barGap={4}
+          >
+            <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
             <XAxis
               dataKey="month"
-              stroke="#6b7280"
-              fontSize={12}
+              stroke="#6B7280"
+              fontSize={13}
+              fontFamily="var(--font-mono)"
               tickLine={false}
+              axisLine={{ stroke: "#E5E7EB" }}
             />
             <YAxis
-              stroke="#6b7280"
+              stroke="#6B7280"
               fontSize={12}
               tickLine={false}
+              axisLine={{ stroke: "#E5E7EB" }}
             />
             <Tooltip
               contentStyle={{
                 backgroundColor: "#fff",
-                border: "1px solid #e5e7eb",
-                borderRadius: "6px",
+                border: "1px solid #E5E7EB",
+                borderRadius: "8px",
+                fontSize: "14px",
               }}
+              cursor={{ fill: "rgba(59, 130, 246, 0.1)" }}
             />
             <Legend
               verticalAlign="top"
               height={36}
-              iconType="line"
+              iconType="rect"
+              iconSize={12}
+              wrapperStyle={{
+                fontSize: "14px",
+                fontWeight: 500,
+              }}
             />
-            <Line
-              type="monotone"
+            <Bar
               dataKey="submitted"
-              stroke="#3b82f6"
-              strokeWidth={2}
-              dot={{ fill: "#3b82f6", r: 4 }}
-              activeDot={{ r: 6 }}
+              fill="#3B82F6"
+              radius={[4, 4, 0, 0]}
               name="Submitted"
+              maxBarSize={40}
             />
-            <Line
-              type="monotone"
+            <Bar
               dataKey="approved"
-              stroke="#10b981"
-              strokeWidth={2}
-              dot={{ fill: "#10b981", r: 4 }}
-              activeDot={{ r: 6 }}
+              fill="#10B981"
+              radius={[4, 4, 0, 0]}
               name="Approved"
+              maxBarSize={40}
             />
-          </LineChart>
+          </BarChart>
         </ResponsiveContainer>
       </div>
     </div>

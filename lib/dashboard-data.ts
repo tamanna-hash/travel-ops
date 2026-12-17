@@ -50,12 +50,20 @@ export function getOverdueTasks(): number {
   return overdue.length;
 }
 
-export function getCriticalTasks(): number {
-  const overdue = data.tasks.filter((t) => {
-    const dueDate = new Date(t.dueDate);
-    return dueDate < TODAY && t.status !== "completed" && t.priority === "high";
-  });
-  return overdue.length;
+/**
+ * Success rate calculation
+ */
+export function getSuccessRate(): string {
+  const completed = data.applications.filter((a) => 
+    ["approved", "rejected"].includes(a.status)
+  ).length;
+  
+  const approved = data.applications.filter((a) => a.status === "approved").length;
+  
+  if (completed === 0) return "0%";
+  
+  const rate = Math.round((approved / completed) * 100);
+  return `${rate}%`;
 }
 
 /**

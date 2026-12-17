@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { AppSidebar } from "./AppSidebar";
 import { TopHeader } from "./TopHeader";
@@ -21,10 +21,27 @@ export function AppShell({ children }: AppShellProps) {
   const handleMenuToggle = useCallback(() => setMobileMenuOpen(true), []);
   const handleMenuClose = useCallback(() => setMobileMenuOpen(false), []);
 
+  // Auto-collapse sidebar on tablet (768-1279px), expand on desktop (1280px+)
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        setSidebarCollapsed(false);
+      } else if (window.innerWidth >= 768 && window.innerWidth < 1280) {
+        setSidebarCollapsed(true);
+      }
+    };
+
+    // Set initial state
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Desktop Sidebar - hidden on mobile */}
-      <div className="hidden md:block">
+    <div className="flex min-h-screen bg-[#F5F7FA]">
+      {/* Desktop/Tablet Sidebar - hidden on mobile (<768px) */}
+      <div className="hidden lg:block">
         <AppSidebar 
           role={role} 
           collapsed={sidebarCollapsed} 
@@ -32,20 +49,20 @@ export function AppShell({ children }: AppShellProps) {
         />
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (<768px) */}
       <MobileNavDrawer
         role={role}
         open={mobileMenuOpen}
         onClose={handleMenuClose}
       />
 
-      {/* Main Content Area - sibling to sidebar */}
+      {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Header */}
         <TopHeader onMenuClick={handleMenuToggle} />
 
         {/* Page Content */}
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-4 md:p-6">{children}</main>
       </div>
     </div>
   );

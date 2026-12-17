@@ -114,6 +114,8 @@ export const TARGET_PIPELINE = {
 export const TARGET_CLIENTS = 1248;
 export const TARGET_ACTIVE_APPLICATIONS = 386;
 export const TARGET_APPROVED_LAST_30_DAYS = 112;
+export const TARGET_REJECTED_ACTIVE = 9; // Rejected applications in active pipeline
+export const TARGET_OVERDUE_TASKS = 18; // Tasks past due date
 
 // Hero client/application IDs
 export const HERO_CLIENT_ID = "CL-1049";
