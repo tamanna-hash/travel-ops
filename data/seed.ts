@@ -283,10 +283,19 @@ export function generateDocuments(applications: Application[]): Document[] {
     "insurance",
   ];
 
+  const correctionReasons = [
+    "Document quality insufficient - please rescan at higher resolution",
+    "Bank statement lacks official bank letterhead",
+    "Employment letter must include salary details",
+    "Passport photo page is partially obscured",
+    "Document has expired - please provide current version",
+  ];
+
   applications.slice(0, 150).forEach((app, idx) => {
     const numDocs = randInt(3, 6);
     for (let i = 0; i < numDocs; i++) {
       const verified = rng() > 0.3;
+      const needsCorrection = !verified && rng() > 0.5;
       documents.push({
         id: `DOC-${idx}-${i}`,
         name: `${pick(docTypes)}_${app.appCode}.pdf`,
@@ -297,8 +306,8 @@ export function generateDocuments(applications: Application[]): Document[] {
         verified,
         verifiedBy: verified ? "Alistair Sterling" : undefined,
         verifiedAt: verified ? pastDate(randInt(1, 30)) : undefined,
-        correctionNeeded: !verified && rng() > 0.5,
-        correctionReason: !verified && rng() > 0.5 ? "Bank statement lacks official bank letterhead" : undefined,
+        correctionNeeded: needsCorrection,
+        correctionReason: needsCorrection ? pick(correctionReasons) : undefined,
         version: randInt(1, 2),
         agencyId: app.agencyId,
       });

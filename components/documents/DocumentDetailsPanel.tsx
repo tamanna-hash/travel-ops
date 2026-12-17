@@ -138,16 +138,16 @@ export function DocumentDetailsPanel({
         </dl>
       </div>
 
-      {/* Encryption Card */}
+      {/* Security Notice Card */}
       <div className="p-4 border-b border-[#E5E7EB]">
         <div className="flex items-start gap-3 p-3 bg-[#F0FDF4] border border-[#86EFAC] rounded-lg">
           <Shield className="w-5 h-5 text-[#16A34A] flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-[#15803D] mb-0.5">
-              AES-256 Encrypted
+              Demo Mode - Frontend Only
             </p>
             <p className="text-xs text-[#16A34A]">
-              All documents are encrypted at rest and in transit
+              This is a demonstration. Production systems would encrypt documents at rest and in transit.
             </p>
           </div>
         </div>
