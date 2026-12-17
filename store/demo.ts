@@ -6,7 +6,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Status, TaskStatus, Notification, Grant } from "@/types";
+import type { Status, TaskStatus, Notification, Grant, Client } from "@/types";
 
 interface DemoState {
   // Mutable state
@@ -15,6 +15,9 @@ interface DemoState {
   taskStatuses: Record<string, TaskStatus>;
   grants: Grant[];
   notifications: Notification[];
+  // Client overrides: new clients added in-session, status overrides
+  addedClients: Client[];
+  clientStatusOverrides: Record<string, "active" | "inactive">;
 
   // Hydration flag
   hydrated: boolean;
@@ -27,6 +30,8 @@ interface DemoState {
   addGrant: (grant: Grant) => void;
   addNotification: (notification: Notification) => void;
   markNotificationRead: (notificationId: string) => void;
+  addClient: (client: Client) => void;
+  updateClientStatus: (clientId: string, status: "active" | "inactive") => void;
   resetDemo: () => void;
 }
 
@@ -36,6 +41,8 @@ const initialState = {
   taskStatuses: {},
   grants: [],
   notifications: [],
+  addedClients: [],
+  clientStatusOverrides: {},
   hydrated: false,
 };
 
@@ -79,6 +86,19 @@ export const useDemoStore = create<DemoState>()(
           notifications: state.notifications.map((n) =>
             n.id === notificationId ? { ...n, read: true } : n
           ),
+        })),
+
+      addClient: (client) =>
+        set((state) => ({
+          addedClients: [client, ...state.addedClients],
+        })),
+
+      updateClientStatus: (clientId, status) =>
+        set((state) => ({
+          clientStatusOverrides: {
+            ...state.clientStatusOverrides,
+            [clientId]: status,
+          },
         })),
 
       resetDemo: () => set(initialState),

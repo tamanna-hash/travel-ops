@@ -10,12 +10,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.21",
     "date-fns": "^4.4.0",
     "lucide-react": "^1.93.0",
     "next": "15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-hook-form": "^7.93.0",
     "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7",
     "zustand": "^5.0.2"
   },
   "devDependencies": {

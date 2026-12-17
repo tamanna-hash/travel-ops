@@ -22,7 +22,12 @@ const breadcrumbMap: Record<string, string> = {
 
 export function TopHeader({ onMenuClick }: Omit<TopHeaderProps, "role">) {
   const pathname = usePathname();
-  const breadcrumb = breadcrumbMap[pathname] || "TravelOps";
+
+  // For dynamic routes like /clients/CL-1049, show "Clients / Profile"
+  let breadcrumb = breadcrumbMap[pathname] ?? "TravelOps";
+  if (pathname.startsWith("/clients/")) {
+    breadcrumb = "Clients / Profile";
+  }
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
