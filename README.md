@@ -57,6 +57,40 @@ npm install
 
 ---
 
+## Deployment
+
+### Vercel (Recommended)
+
+This project is optimized for Vercel deployment:
+
+1. **Push to GitHub/GitLab**:
+   ```bash
+   git push origin main
+   ```
+
+2. **Import to Vercel**:
+   - Go to [vercel.com](https://vercel.com)
+   - Click "Import Project"
+   - Select your repository
+   - Vercel auto-detects Next.js and configures build settings
+
+3. **Deploy**:
+   - Click "Deploy"
+   - Your app will be live at `https://your-project.vercel.app`
+
+**No environment variables required** - this is a frontend-only demo with no backend dependencies.
+
+### Manual Deployment
+
+```bash
+npm run build      # Build for production
+npm start          # Start production server (port 3000)
+```
+
+**Other platforms**: This Next.js app can deploy to any platform that supports Node.js (Netlify, Railway, Render, AWS Amplify, etc.)
+
+---
+
 ## Commands
 
 ```bash
