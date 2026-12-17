@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronsUpDown, Building2, Check } from "lucide-react";
+import { ChevronsUpDown, Check } from "lucide-react";
 import { AGENCIES } from "@/lib/constants";
 import type { AgencyId } from "@/types";
 
