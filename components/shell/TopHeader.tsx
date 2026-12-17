@@ -31,12 +31,12 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
 
   return (
     <header className="bg-white border-b border-[#E5E7EB] sticky top-0 z-30">
-      <div className="flex items-center justify-between px-4 md:px-6 h-14">
+      <div className="flex items-center justify-between px-4 md:px-6 h-14 md:h-16">
         {/* Left: Mobile Menu + Breadcrumb */}
-        <div className="flex items-center gap-4 flex-1 min-w-0">
+        <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
           <button
             onClick={onMenuClick}
-            className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="lg:hidden p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -55,7 +55,7 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
         </div>
 
         {/* Right: Search, Agency Status, Date Range, Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           {/* Search */}
           <button
             className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[#F9FAFB] hover:bg-[#F3F4F6] border border-[#E5E7EB] rounded-lg transition-colors text-sm text-[#6B7280]"
@@ -78,13 +78,13 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
           </div>
 
           {/* Date Range */}
-          <div className="hidden xl:flex items-center px-3 py-1.5 text-sm text-[#6B7280]">
+          <div className="hidden xl:flex items-center px-3 py-1.5 text-xs md:text-sm text-[#6B7280]">
             {format(startDate, "dd MMM")} – {format(endDate, "dd MMM yyyy")}
           </div>
 
           {/* Quick Create (mobile shows icon only) */}
           <button
-            className="flex items-center gap-2 px-3 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg transition-colors text-sm font-medium"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 md:px-3 md:py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg transition-colors text-sm font-medium"
             onClick={() =>
               toast.info("Quick Create — demo mode", {
                 description: "Use the Add buttons within each module to create records",
@@ -97,7 +97,7 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
 
           {/* Notifications */}
           <button
-            className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="relative p-1.5 md:p-2 hover:bg-gray-100 rounded-lg transition-colors"
             onClick={() =>
               toast.info("Notification centre not available in this demo")
             }
@@ -109,7 +109,7 @@ export function TopHeader({ onMenuClick }: TopHeaderProps) {
 
           {/* Help */}
           <button
-            className="hidden md:block p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="hidden md:block p-1.5 md:p-2 hover:bg-gray-100 rounded-lg transition-colors"
             onClick={() =>
               toast.info("Help not available in demo mode")
             }

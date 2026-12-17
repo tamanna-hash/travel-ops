@@ -62,7 +62,7 @@ export function AppShell({ children }: AppShellProps) {
         <TopHeader onMenuClick={handleMenuToggle} />
 
         {/* Page Content */}
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="flex-1 px-4 py-4 md:px-6 md:py-5">{children}</main>
       </div>
     </div>
   );

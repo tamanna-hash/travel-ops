@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Users,
   FileText,
@@ -47,14 +49,14 @@ export default function OwnerDashboard() {
   const recentActivities = getRecentActivities();
 
   return (
-    <div className="max-w-[1280px] mx-auto space-y-6">
+    <div className="max-w-[1280px] mx-auto space-y-5 md:space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 md:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#111827]" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-xl md:text-2xl font-bold text-[#111827] leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
             Meridian Global Mobility — Operations Overview
           </h1>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <p className="text-xs md:text-sm text-[#6B7280] mt-1">
             Real-time visibility across visa processing, client relationships, and team performance
           </p>
         </div>
@@ -63,23 +65,23 @@ export default function OwnerDashboard() {
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={() => window.location.href = '/clients'}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-[#E5E7EB] text-[#374151] rounded-lg hover:bg-[#F9FAFB] transition-colors text-sm font-medium"
+            className="flex items-center gap-1.5 px-3 py-2 bg-white border border-[#E5E7EB] text-[#374151] rounded-lg hover:bg-[#F9FAFB] transition-colors text-sm font-medium"
           >
             <UserPlus className="w-4 h-4" />
-            <span>Add Client</span>
+            <span className="hidden sm:inline">Add Client</span>
           </button>
           <button
             onClick={() => window.location.href = '/applications'}
-            className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white rounded-lg hover:bg-[#1D4ED8] transition-colors text-sm font-medium"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#2563EB] text-white rounded-lg hover:bg-[#1D4ED8] transition-colors text-sm font-medium"
           >
             <FilePlus className="w-4 h-4" />
-            <span>New Visa Application</span>
+            <span className="hidden sm:inline">New Visa Application</span>
           </button>
         </div>
       </div>
 
       {/* KPI Cards - 3x2 Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         <StatCard
           title="Total Clients"
           value={totalClients.toLocaleString()}
@@ -125,7 +127,7 @@ export default function OwnerDashboard() {
       </div>
 
       {/* Charts & Visualizations - 2 Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         {/* Monthly Trend */}
         <MonthlyTrendChart data={monthlyTrend} />
 
